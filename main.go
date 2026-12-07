@@ -8,8 +8,30 @@ import (
 	"strings"
 )
 
+type Incident struct {
+	ID          string
+	Title       string
+	Description string
+	Priority    string
+	Status      string
+}
+
 func main() {
 	fmt.Println("IT INCIDENT MANAGEMENT SYSTEM!")
+
+	incident := Incident{
+		ID:          "INC001",
+		Title:       "Sample Incident",
+		Description: "This is a sample incident description.",
+		Priority:    "P2",
+		Status:      "Open",
+	}
+	fmt.Printf("%+v\n", incident)
+	fmt.Println("ID:", incident.ID)
+	fmt.Println("Description:", incident.Description)
+	fmt.Println("Status:", incident.Status)
+	fmt.Println("Priority:", incident.Priority)
+	fmt.Println("Title:", incident.Title)
 
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
@@ -48,9 +70,7 @@ func main() {
 			return
 		}
 	}
-
 }
-
 func displayMenu() {
 	fmt.Println("1. Create an incident")
 	fmt.Println("2. View all incidents")

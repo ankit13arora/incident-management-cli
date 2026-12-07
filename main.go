@@ -19,20 +19,35 @@ type Incident struct {
 func main() {
 	fmt.Println("IT INCIDENT MANAGEMENT SYSTEM!")
 
-	incident := Incident{
+	incidents := []Incident{}
+
+	incident1 := Incident{
 		ID:          "INC001",
-		Title:       "Sample Incident",
-		Description: "This is a sample incident description.",
+		Title:       "Missing Files",
+		Description: "There are few missing.",
 		Priority:    "P2",
 		Status:      "Open",
 	}
-	fmt.Printf("%+v\n", incident)
-	fmt.Println("ID:", incident.ID)
-	fmt.Println("Description:", incident.Description)
-	fmt.Println("Status:", incident.Status)
-	fmt.Println("Priority:", incident.Priority)
-	fmt.Println("Title:", incident.Title)
+	incident2 := Incident{
+		ID:          "INC002",
+		Title:       "Database error",
+		Description: "There is a connection error.",
+		Priority:    "P2",
+		Status:      "Open",
+	}
+	incident3 := Incident{
+		ID:          "INC003",
+		Title:       "API request timeout",
+		Description: "API requests are timing out..",
+		Priority:    "P2",
+		Status:      "Open",
+	}
 
+	incidents = append(incidents, incident1, incident2, incident3)
+
+	for _, incident := range incidents {
+		fmt.Println(incident.ID, "-", incident.Title)
+	}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println()

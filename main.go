@@ -1,35 +1,52 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+)
 
 func main() {
 	fmt.Println("IT INCIDENT MANAGEMENT SYSTEM!")
-	fmt.Println()
-	displayMenu()
 
-	var choice int
-	_, err := fmt.Scanln(&choice)
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Println()
+		displayMenu()
+		if !scanner.Scan() {
+			if err := scanner.Err(); err != nil {
+				fmt.Println("Error reading input:", err)
+			}
+			return
+		}
 
-	if err != nil || choice < 1 || choice > 7 {
-		fmt.Println("Invalid input. Please enter a number between 1 and 7.")
-		return
-	}
+		input := strings.TrimSpace(scanner.Text())
+		choice, err := strconv.Atoi(input)
 
-	switch choice {
-	case 1:
-		fmt.Println("Creating an incident...")
-	case 2:
-		fmt.Println("Viewing all incidents...")
-	case 3:
-		fmt.Println("Searching for an incident...")
-	case 4:
-		fmt.Println("Updating incident status...")
-	case 5:
-		fmt.Println("Deleting an incident...")
-	case 6:
-		fmt.Println("Viewing incident summary...")
-	case 7:
-		fmt.Println("Exiting the program...")
+		if err != nil || choice < 1 || choice > 7 {
+			fmt.Println("Invalid input. Please enter a number between 1 and 7.")
+			continue
+		}
+
+		switch choice {
+		case 1:
+			fmt.Println("Creating an incident...")
+		case 2:
+			fmt.Println("Viewing all incidents...")
+		case 3:
+			fmt.Println("Searching for an incident...")
+		case 4:
+			fmt.Println("Updating incident status...")
+		case 5:
+			fmt.Println("Deleting an incident...")
+		case 6:
+			fmt.Println("Viewing incident summary...")
+		case 7:
+			fmt.Println("Exiting the program...")
+			return
+		}
 	}
 
 }

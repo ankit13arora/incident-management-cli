@@ -14,7 +14,23 @@ func main() {
 		fmt.Println("Invalid input. Please enter a number between 1 and 7.")
 		return
 	}
-	fmt.Println("You selected option:", choice)
+
+	switch choice {
+	case 1:
+		fmt.Println("Creating an incident...")
+	case 2:
+		fmt.Println("Viewing all incidents...")
+	case 3:
+		fmt.Println("Searching for an incident...")
+	case 4:
+		fmt.Println("Updating incident status...")
+	case 5:
+		fmt.Println("Deleting an incident...")
+	case 6:
+		fmt.Println("Viewing incident summary...")
+	case 7:
+		fmt.Println("Exiting the program...")
+	}
 
 }
 

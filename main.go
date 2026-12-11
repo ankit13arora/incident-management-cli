@@ -69,7 +69,7 @@ func main() {
 
 		switch choice {
 		case 1:
-			fmt.Println("Creating an incident...")
+			createIncident(scanner)
 		case 2:
 			fmt.Println("Viewing all incidents...")
 		case 3:
@@ -96,4 +96,71 @@ func displayMenu() {
 	fmt.Println("7. Exit")
 	fmt.Println()
 	fmt.Print("Enter your choice: ")
+}
+
+func createIncident(scanner *bufio.Scanner) {
+	fmt.Println("CREATE INCIDENT")
+	fmt.Print("Enter incident Title: ")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return
+	}
+	title := strings.TrimSpace(scanner.Text())
+	if title == "" {
+		fmt.Println("Incident title cannot be empty.")
+		return
+
+	}
+
+	fmt.Print("Enter incident description: ")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return
+	}
+
+	description := strings.TrimSpace(scanner.Text())
+	if description == "" {
+		fmt.Println("Incident description cannot be empty.")
+		return
+
+	}
+	fmt.Print("Enter Incident Priority (P1/P2/P3/P4): ")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return
+
+	}
+
+	priority := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+
+	switch priority {
+	case "P1", "P2", "P3", "P4":
+		// Valid priority, proceed with incident creation
+	default:
+		fmt.Println("Invalid priority. Please enter a valid priority (P1, P2, P3, or P4).")
+		return
+	}
+
+	incident := Incident{
+		Title:       title,
+		Description: description,
+		Priority:    priority,
+		Status:      "Open",
+	}
+
+	fmt.Println("Incident details captured successfully!")
+	fmt.Println("Title:", incident.Title)
+	fmt.Println("Description:", incident.Description)
+	fmt.Println("Priority:", incident.Priority)
+	fmt.Println("Status:", incident.Status)
+
 }

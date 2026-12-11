@@ -79,7 +79,7 @@ func main() {
 		case 2:
 			viewAllIncidents(incidents)
 		case 3:
-			fmt.Println("Searching for an incident...")
+			searchIncident(scanner, incidents)
 		case 4:
 			fmt.Println("Updating incident status...")
 		case 5:
@@ -196,4 +196,34 @@ func viewAllIncidents(incidents []Incident) {
 	}
 	fmt.Println("Total incidents", len(incidents))
 
+}
+
+func searchIncident(scanner *bufio.Scanner, incidents []Incident) {
+	fmt.Println("--- SEARCH INCIDENT ---")
+	fmt.Print("Enter incident ID: ")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return
+	}
+	id := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+	if id == "" {
+		fmt.Println("Incident ID cannot be empty.")
+		return
+	}
+
+	for _, incident := range incidents {
+		if incident.ID == id {
+			fmt.Println("Incident found:")
+			fmt.Println("ID:", incident.ID)
+			fmt.Println("Title:", incident.Title)
+			fmt.Println("Description:", incident.Description)
+			fmt.Println("Priority:", incident.Priority)
+			fmt.Println("Status:", incident.Status)
+			return
+		}
+	}
+	fmt.Println("Incident not found.")
 }

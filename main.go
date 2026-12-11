@@ -71,10 +71,13 @@ func main() {
 
 		switch choice {
 		case 1:
-			_, success := createIncident(scanner, nextIncidentNumber)
+			incident, success := createIncident(scanner, nextIncidentNumber)
 
 			if success {
+				incidents = append(incidents, incident)
 				nextIncidentNumber++
+				fmt.Println("Incident stored successfully!")
+				fmt.Println("Total incidents:", len(incidents))
 			}
 		case 2:
 			fmt.Println("Viewing all incidents...")

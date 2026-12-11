@@ -45,6 +45,8 @@ func main() {
 
 	incidents = append(incidents, incident1, incident2, incident3)
 
+	nextIncidentNumber := 4
+
 	for _, incident := range incidents {
 		fmt.Println(incident.ID, "-", incident.Title)
 	}
@@ -69,7 +71,11 @@ func main() {
 
 		switch choice {
 		case 1:
-			createIncident(scanner)
+			_, success := createIncident(scanner, nextIncidentNumber)
+
+			if success {
+				nextIncidentNumber++
+			}
 		case 2:
 			fmt.Println("Viewing all incidents...")
 		case 3:
@@ -98,7 +104,7 @@ func displayMenu() {
 	fmt.Print("Enter your choice: ")
 }
 
-func createIncident(scanner *bufio.Scanner) {
+func createIncident(scanner *bufio.Scanner, number int) (Incident, bool) {
 	fmt.Println("CREATE INCIDENT")
 	fmt.Print("Enter incident Title: ")
 
@@ -106,12 +112,12 @@ func createIncident(scanner *bufio.Scanner) {
 		if err := scanner.Err(); err != nil {
 			fmt.Println("Error reading input:", err)
 		}
-		return
+		return Incident{}, false
 	}
 	title := strings.TrimSpace(scanner.Text())
 	if title == "" {
 		fmt.Println("Incident title cannot be empty.")
-		return
+		return Incident{}, false
 
 	}
 
@@ -121,14 +127,13 @@ func createIncident(scanner *bufio.Scanner) {
 		if err := scanner.Err(); err != nil {
 			fmt.Println("Error reading input:", err)
 		}
-		return
+		return Incident{}, false
 	}
 
 	description := strings.TrimSpace(scanner.Text())
 	if description == "" {
 		fmt.Println("Incident description cannot be empty.")
-		return
-
+		return Incident{}, false
 	}
 	fmt.Print("Enter Incident Priority (P1/P2/P3/P4): ")
 
@@ -136,8 +141,7 @@ func createIncident(scanner *bufio.Scanner) {
 		if err := scanner.Err(); err != nil {
 			fmt.Println("Error reading input:", err)
 		}
-		return
-
+		return Incident{}, false
 	}
 
 	priority := strings.ToUpper(strings.TrimSpace(scanner.Text()))
@@ -147,10 +151,11 @@ func createIncident(scanner *bufio.Scanner) {
 		// Valid priority, proceed with incident creation
 	default:
 		fmt.Println("Invalid priority. Please enter a valid priority (P1, P2, P3, or P4).")
-		return
+		return Incident{}, false
 	}
 
 	incident := Incident{
+		ID:          generateIncidentID(number),
 		Title:       title,
 		Description: description,
 		Priority:    priority,
@@ -158,9 +163,17 @@ func createIncident(scanner *bufio.Scanner) {
 	}
 
 	fmt.Println("Incident details captured successfully!")
+	fmt.Println("ID:", incident.ID)
 	fmt.Println("Title:", incident.Title)
 	fmt.Println("Description:", incident.Description)
 	fmt.Println("Priority:", incident.Priority)
 	fmt.Println("Status:", incident.Status)
+
+	return incident, true
+
+}
+
+func generateIncidentID(number int) string {
+	return fmt.Sprintf("INC%03d", number)
 
 }

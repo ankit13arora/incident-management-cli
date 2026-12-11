@@ -47,9 +47,6 @@ func main() {
 
 	nextIncidentNumber := 4
 
-	for _, incident := range incidents {
-		fmt.Println(incident.ID, "-", incident.Title)
-	}
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Println()
@@ -80,7 +77,7 @@ func main() {
 				fmt.Println("Total incidents:", len(incidents))
 			}
 		case 2:
-			fmt.Println("Viewing all incidents...")
+			viewAllIncidents(incidents)
 		case 3:
 			fmt.Println("Searching for an incident...")
 		case 4:
@@ -178,5 +175,25 @@ func createIncident(scanner *bufio.Scanner, number int) (Incident, bool) {
 
 func generateIncidentID(number int) string {
 	return fmt.Sprintf("INC%03d", number)
+
+}
+
+func viewAllIncidents(incidents []Incident) {
+
+	fmt.Println("------ALL INCIDENTS------")
+	if len(incidents) == 0 {
+		fmt.Println("No incidents found.")
+		return
+	}
+
+	for _, incident := range incidents {
+		fmt.Println("ID:", incident.ID)
+		fmt.Println("Title:", incident.Title)
+		fmt.Println("Description:", incident.Description)
+		fmt.Println("Priority:", incident.Priority)
+		fmt.Println("Status:", incident.Status)
+		fmt.Println("---------------------------------------------")
+	}
+	fmt.Println("Total incidents", len(incidents))
 
 }

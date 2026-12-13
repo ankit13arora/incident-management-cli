@@ -81,7 +81,7 @@ func main() {
 		case 3:
 			searchIncident(scanner, incidents)
 		case 4:
-			fmt.Println("Updating incident status...")
+			updateIncidentStatus(scanner, incidents)
 		case 5:
 			fmt.Println("Deleting an incident...")
 		case 6:
@@ -224,6 +224,67 @@ func searchIncident(scanner *bufio.Scanner, incidents []Incident) {
 			fmt.Println("Status:", incident.Status)
 			return
 		}
+	}
+	fmt.Println("Incident not found.")
+}
+
+func updateIncidentStatus(scanner *bufio.Scanner, incidents []Incident) {
+	fmt.Println("--- UPDATE INCIDENT STATUS ---")
+	fmt.Print("Enter incident ID:")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return
+	}
+	id := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+	if id == "" {
+		fmt.Println("Incident ID cannot be empty.")
+		return
+	}
+	for i, incident := range incidents {
+		if incident.ID == id {
+			fmt.Println("Incident found:")
+			fmt.Println("ID:", id)
+			fmt.Println("Title:", incident.Title)
+			fmt.Println("Current Status:", incident.Status)
+			fmt.Println("Incident index:", i)
+			fmt.Print("Enter new status (Open/In Progress//Closed):")
+			if !scanner.Scan() {
+				if err := scanner.Err(); err != nil {
+					fmt.Println("Error reading input:", err)
+				}
+				return
+			}
+			newStatus := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+			if newStatus == "" {
+				fmt.Println("Incident status cannot be empty.")
+
+				return
+			}
+
+			switch newStatus {
+			case "OPEN":
+				newStatus = "Open"
+
+			case "IN PROGRESS":
+				newStatus = "In Progress"
+
+			case "CLOSED":
+				newStatus = "Closed"
+
+			default:
+				fmt.Println("Invalid status. Please enter a valid status (Open, In Progress, or Closed).")
+				return
+			}
+
+			incidents[i].Status = newStatus
+			fmt.Println("Incident status updated successfully!")
+			fmt.Println("New Status:", incidents[i].Status)
+			return
+		}
+
 	}
 	fmt.Println("Incident not found.")
 }

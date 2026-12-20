@@ -82,8 +82,10 @@ func main() {
 			searchIncident(scanner, incidents)
 		case 4:
 			updateIncidentStatus(scanner, incidents)
+
 		case 5:
-			fmt.Println("Deleting an incident...")
+			incidents = deleteIncident(scanner, incidents)
+
 		case 6:
 			fmt.Println("Viewing incident summary...")
 		case 7:
@@ -249,7 +251,6 @@ func updateIncidentStatus(scanner *bufio.Scanner, incidents []Incident) {
 			fmt.Println("ID:", id)
 			fmt.Println("Title:", incident.Title)
 			fmt.Println("Current Status:", incident.Status)
-			fmt.Println("Incident index:", i)
 			fmt.Print("Enter new status (Open/In Progress//Closed):")
 			if !scanner.Scan() {
 				if err := scanner.Err(); err != nil {
@@ -287,4 +288,68 @@ func updateIncidentStatus(scanner *bufio.Scanner, incidents []Incident) {
 
 	}
 	fmt.Println("Incident not found.")
+}
+
+func deleteIncident(scanner *bufio.Scanner, incidents []Incident) []Incident {
+	fmt.Println("--- DELETE INCIDENT ---")
+	fmt.Print("Enter incident ID:")
+
+	if !scanner.Scan() {
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return incidents
+	}
+	id := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+	if id == "" {
+		fmt.Println("Incident ID cannot be empty.")
+		return incidents
+	}
+	for i, incident := range incidents {
+		if incident.ID == id {
+			fmt.Println("Incident found:")
+			fmt.Println("ID:", incident.ID)
+			fmt.Println("Title:", incident.Title)
+			fmt.Println("Description:", incident.Description)
+			fmt.Println("Priority:", incident.Priority)
+			fmt.Println("Status:", incident.Status)
+			fmt.Println("Incident Index:", i)
+			fmt.Println("")
+			fmt.Print("Are you sure, you want to delete this incident? (Y/N):")
+
+			if !scanner.Scan() {
+				if err := scanner.Err(); err != nil {
+					fmt.Println("Error reading input:", err)
+				}
+				return incidents
+			}
+			confirmation := strings.ToUpper(strings.TrimSpace(scanner.Text()))
+
+			if confirmation == "" {
+				fmt.Println("Confirmation cannot be empty.")
+				return incidents
+			}
+			switch confirmation {
+
+			case "Y":
+				incidents = append(incidents[:i], incidents[i+1:]...)
+				fmt.Println("Incident deleted Succesfully:")
+				fmt.Println("Deleted Incident ID:", id)
+				fmt.Println("Total remaining incidents:", len(incidents))
+				return incidents
+
+			case "N":
+				fmt.Println("Deletion cancelled!")
+				return incidents
+			default:
+				fmt.Println("Invalid confirmation, please enter: Y or N")
+				return incidents
+			}
+
+		}
+
+	}
+	fmt.Println("Incident not found.")
+	return incidents
+
 }

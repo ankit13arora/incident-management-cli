@@ -261,7 +261,6 @@ func updateIncidentStatus(scanner *bufio.Scanner, incidents []Incident) {
 			newStatus := strings.ToUpper(strings.TrimSpace(scanner.Text()))
 			if newStatus == "" {
 				fmt.Println("Incident status cannot be empty.")
-
 				return
 			}
 
@@ -351,5 +350,4 @@ func deleteIncident(scanner *bufio.Scanner, incidents []Incident) []Incident {
 	}
 	fmt.Println("Incident not found.")
 	return incidents
-
 }
